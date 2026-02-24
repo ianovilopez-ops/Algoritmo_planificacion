@@ -1,0 +1,219 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.header {
+  padding: 12px 14px;
+  border-bottom: 1px solid #162040;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: #3a5a90;
+  letter-spacing: 2px;
+}
+
+.labelSub {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  color: #1e2f55;
+  letter-spacing: 1px;
+}
+
+.list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.list::-webkit-scrollbar { width: 2px; }
+.list::-webkit-scrollbar-thumb { background: #162040; }
+
+.item {
+  border-bottom: 1px solid #0d1628;
+  transition: background 0.2s;
+}
+
+.item.active {
+  background: rgba(255,255,255,0.015);
+}
+
+.itemHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+  gap: 10px;
+}
+
+.itemHeader:hover { background: rgba(255,255,255,0.025); }
+
+.itemLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.letra {
+  width: 26px;
+  height: 26px;
+  border: 1px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Orbitron', monospace;
+  font-size: 12px;
+  font-weight: 900;
+  flex-shrink: 0;
+  transition: box-shadow 0.2s;
+}
+
+.itemName {
+  font-family: 'Orbitron', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.itemFull {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 10px;
+  color: #3a5a90;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.itemRight {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.badge {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 8px;
+  padding: 2px 5px;
+  border: 1px solid;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.badgeBlue { border-color: #00eeff44; color: #00eeff; }
+.badgeRed  { border-color: #ff005544; color: #ff0055; }
+
+.chevron {
+  font-size: 8px;
+  color: #3a5a90;
+  flex-shrink: 0;
+}
+
+/* ── DETALLES EXPANDIDOS ─────── */
+.details {
+  padding: 0 14px 14px;
+  animation: expand 0.2s ease;
+}
+
+@keyframes expand {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.desc {
+  font-size: 11px;
+  color: #5a7aaa;
+  line-height: 1.7;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid #0d1628;
+  border-left: 3px solid var(--c, #00eeff);
+  background: rgba(0,0,0,0.25);
+}
+
+.prosCons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.prosTitle {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  color: #aaff00;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.consTitle {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  color: #ff0055;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.pro {
+  font-size: 11px;
+  color: #4a7a40;
+  margin-bottom: 4px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.con {
+  font-size: 11px;
+  color: #7a3040;
+  margin-bottom: 4px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.metaBox {
+  padding: 8px 10px;
+  border: 1px solid #0d1628;
+  background: rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.metaRow {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.metaKey {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 8px;
+  color: #2a3a60;
+  letter-spacing: 1px;
+  flex-shrink: 0;
+  min-width: 80px;
+  padding-top: 2px;
+}
+
+.metaVal {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 11px;
+  color: #7090d0;
+  line-height: 1.4;
+}

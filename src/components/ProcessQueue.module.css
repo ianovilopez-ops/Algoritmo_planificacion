@@ -1,0 +1,253 @@
+.card {
+  border: 1px solid;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  position: relative;
+  transition: all 0.25s ease;
+  animation: slideIn 0.3s ease;
+  background: rgba(8, 13, 28, 0.9);
+  cursor: default;
+  overflow: hidden;
+}
+
+.card:last-child { margin-bottom: 0; }
+
+.card.large {
+  padding: 14px 16px;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--c, #00eeff);
+  box-shadow: 0 0 8px var(--c, #00eeff);
+}
+
+.card.glow {
+  animation: slideIn 0.3s ease, glowPulse 1s ease-in-out infinite;
+}
+
+.cardPulse {
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  animation: pulseBg 1s ease-in-out infinite;
+}
+
+@keyframes pulseBg {
+  0%, 100% { opacity: 0.03; }
+  50% { opacity: 0.1; }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 8px var(--c)44; }
+  50% { box-shadow: 0 0 24px var(--c)aa, 0 0 48px var(--c)33; }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-10px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.cardId {
+  font-family: 'Orbitron', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.cardInfo {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: #4a5a8a;
+}
+
+/* PANEL */
+.panel {
+  border: 1px solid #162040;
+  background: rgba(6, 10, 20, 0.8);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #162040;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.panelDot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+}
+
+.panelTitle {
+  font-family: 'Orbitron', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--accent, #00eeff);
+  font-weight: 700;
+}
+
+.panelCount {
+  margin-left: auto;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: #3a5a90;
+  background: rgba(0,0,0,0.3);
+  padding: 1px 7px;
+  border: 1px solid #162040;
+}
+
+.panelBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+.panelBody::-webkit-scrollbar { width: 2px; }
+.panelBody::-webkit-scrollbar-thumb { background: #162040; }
+
+.empty {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: #1e2f55;
+  text-align: center;
+  padding: 20px 0;
+  letter-spacing: 2px;
+}
+
+/* CPU */
+.cpuPanel {
+  border: 1px solid #162040;
+  background: rgba(6, 10, 20, 0.9);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cpuHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #162040;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.cpuDot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  transition: all 0.3s;
+}
+
+.cpuTitle {
+  font-family: 'Orbitron', monospace;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #7090d0;
+  font-weight: 700;
+}
+
+.cpuTick {
+  margin-left: auto;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.cpuCore {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid transparent;
+  margin: 14px;
+  position: relative;
+  transition: all 0.4s ease;
+  min-height: 140px;
+}
+
+.cpuRings {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring {
+  position: absolute;
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  border: 1px solid;
+  animation: spin 4s linear infinite;
+}
+
+.ring2 {
+  position: absolute;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  border: 1px solid;
+  animation: spin 7s linear infinite reverse;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.cpuPid {
+  font-family: 'Orbitron', monospace;
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+.cpuDetails {
+  position: relative;
+  z-index: 1;
+  margin-top: 6px;
+}
+
+.cpuActivity {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 28px;
+  margin-top: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.actBar {
+  width: 5px;
+  border-radius: 2px;
+  opacity: 0.7;
+  animation: barPulse 0.5s ease-in-out infinite;
+}
+
+@keyframes barPulse {
+  0%, 100% { transform: scaleY(0.6); }
+  50% { transform: scaleY(1); }
+}
+
+.cpuIdle {
+  font-family: 'Orbitron', monospace;
+  font-size: 18px;
+  color: #1e2f55;
+  letter-spacing: 6px;
+}

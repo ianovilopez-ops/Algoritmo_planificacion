@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap');
+
+:root {
+  --bg:       #03050f;
+  --bg2:      #060a18;
+  --panel:    #080d1c;
+  --border:   #162040;
+  --border2:  #1e2f55;
+  --accent:   #00eeff;
+  --accent2:  #ff0055;
+  --accent3:  #aaff00;
+  --accent4:  #ffaa00;
+  --accent5:  #aa44ff;
+  --text:     #ccdcff;
+  --text2:    #7a90c0;
+  --text3:    #3a4a70;
+  --glow:     0 0 24px rgba(0,238,255,0.45);
+  --glow2:    0 0 24px rgba(255,0,85,0.45);
+  --glow3:    0 0 24px rgba(170,255,0,0.45);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  width: 100%; height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  overflow: hidden;
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+button { cursor: pointer; font-family: 'Rajdhani', sans-serif; }
+input, select { font-family: 'Share Tech Mono', monospace; }
+
+::selection { background: rgba(0,238,255,0.3); }
